@@ -1,0 +1,1125 @@
+<!DOCTYPE html>
+<html lang="id" class="h-full">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lab Maya Interaktif: Stop Bullying</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        accent: {
+                            cyan: '#06b6d4',
+                            violet: '#8b5cf6',
+                            rose: '#f43f5e',
+                            emerald: '#10b981',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Desain Khusus Rasio 16:9 Tanpa Scroll */
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: radial-gradient(circle at center, #0f172a 0%, #020617 100%);
+            overflow: hidden;
+            user-select: none;
+        }
+        
+        /* Container utama 16:9 yang fleksibel */
+        .app-container {
+            aspect-ratio: 16 / 9;
+            width: 100vw;
+            max-height: 100vh;
+            max-width: 177.78vh; /* 16:9 ratio helper */
+            margin: auto;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Custom Scrollbar minimalis jika diperlukan di dalam box konten saja */
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 999px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: rgba(6, 182, 212, 0.3);
+            border-radius: 999px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: rgba(6, 182, 212, 0.6);
+        }
+
+        /* Glassmorphism utility */
+        .glass-panel {
+            background: rgba(15, 23, 42, 0.65);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .glass-card {
+            background: rgba(30, 41, 59, 0.45);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .glass-card:hover {
+            background: rgba(30, 41, 59, 0.7);
+            border-color: rgba(6, 182, 212, 0.3);
+            transform: translateY(-2px);
+        }
+
+        /* Glow animation */
+        @keyframes pulse-cyan {
+            0%, 100% { box-shadow: 0 0 15px rgba(6, 182, 212, 0.2); }
+            50% { box-shadow: 0 0 30px rgba(6, 182, 212, 0.5); }
+        }
+        .glow-cyan {
+            animation: pulse-cyan 3s infinite;
+        }
+    </style>
+</head>
+<body class="h-screen w-screen flex items-center justify-center bg-slate-950 p-2 md:p-4">
+
+    <!-- CONTAINER UTAMA (16:9 RATIO) -->
+    <div class="app-container glass-panel rounded-3xl flex flex-col justify-between shadow-2xl border border-slate-800 relative glow-cyan">
+        
+        <!-- GLOWING DECORATIVE BACKGROUND LIGHTS -->
+        <div class="absolute top-[-20%] left-[-10%] w-[50%] h-[50%] bg-accent-cyan/10 rounded-full blur-[120px] pointer-events-none"></div>
+        <div class="absolute bottom-[-25%] right-[-10%] w-[45%] h-[50%] bg-accent-violet/10 rounded-full blur-[120px] pointer-events-none"></div>
+
+        <!-- HEADER AREA -->
+        <header class="h-16 px-6 border-b border-white/5 flex items-center justify-between z-10 relative">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-accent-cyan to-accent-violet flex items-center justify-center text-white shadow-lg shadow-accent-cyan/20">
+                    <i class="fa-solid fa-shield-heart text-lg"></i>
+                </div>
+                <div>
+                    <h1 class="text-white font-extrabold text-base tracking-wide flex items-center gap-2">
+                        LAB MAYA EMOSI & EMPATI <span class="text-xs font-semibold bg-accent-cyan/20 text-accent-cyan px-2 py-0.5 rounded-full border border-accent-cyan/30">FASE E/F</span>
+                    </h1>
+                    <p class="text-[10px] text-slate-400 font-medium">Bimbingan & Konseling Interaktif • Say No to Bullying</p>
+                </div>
+            </div>
+
+            <!-- TAB NAVIGATION SYSTEM -->
+            <nav class="flex items-center gap-1.5 bg-slate-900/80 p-1 rounded-2xl border border-white/5">
+                <button onclick="switchTab('teori')" id="tab-teori" class="tab-btn active px-4 py-2 rounded-xl text-xs font-semibold tracking-wider transition-all duration-300 flex items-center gap-2 text-accent-cyan bg-white/5 border border-accent-cyan/20">
+                    <i class="fa-solid fa-book-open"></i> TEORI
+                </button>
+                <button onclick="switchTab('prosedur')" id="tab-prosedur" class="tab-btn px-4 py-2 rounded-xl text-xs font-semibold tracking-wider transition-all duration-300 flex items-center gap-2 text-slate-400 hover:text-white">
+                    <i class="fa-solid fa-route"></i> PROSEDUR
+                </button>
+                <button onclick="switchTab('simulasi')" id="tab-simulasi" class="tab-btn px-4 py-2 rounded-xl text-xs font-semibold tracking-wider transition-all duration-300 flex items-center gap-2 text-slate-400 hover:text-white">
+                    <i class="fa-solid fa-gamepad"></i> SIMULASI
+                </button>
+                <button onclick="switchTab('lkpd')" id="tab-lkpd" class="tab-btn px-4 py-2 rounded-xl text-xs font-semibold tracking-wider transition-all duration-300 flex items-center gap-2 text-slate-400 hover:text-white">
+                    <i class="fa-solid fa-file-pen"></i> LKPD
+                </button>
+                <button onclick="switchTab('pengembang')" id="tab-pengembang" class="tab-btn px-4 py-2 rounded-xl text-xs font-semibold tracking-wider transition-all duration-300 flex items-center gap-2 text-slate-400 hover:text-white">
+                    <i class="fa-solid fa-user-tie"></i> PENGEMBANG
+                </button>
+            </nav>
+
+            <!-- SOUND & HELP CONTROLS -->
+            <div class="flex items-center gap-3">
+                <button onclick="toggleSound()" id="sound-btn" class="w-9 h-9 rounded-xl bg-slate-800/80 hover:bg-slate-700 text-slate-300 border border-white/5 flex items-center justify-center transition-all" title="Aktifkan/Nonaktifkan Suara">
+                    <i id="sound-icon" class="fa-solid fa-volume-high text-xs"></i>
+                </button>
+                <button onclick="showHelpModal()" class="w-9 h-9 rounded-xl bg-slate-800/80 hover:bg-slate-700 text-slate-300 border border-white/5 flex items-center justify-center transition-all" title="Petunjuk Penggunaan">
+                    <i class="fa-solid fa-circle-question text-xs"></i>
+                </button>
+            </div>
+        </header>
+
+        <!-- CONTENT AREA (Locked dynamic Height, strictly no scroll inside parent) -->
+        <main class="flex-1 overflow-hidden p-6 relative z-10 flex flex-col justify-between">
+            
+            <!-- ================= TAB 1: TEORI ================= -->
+            <div id="content-teori" class="tab-content w-full h-full flex flex-col justify-between">
+                <div>
+                    <h2 class="text-xl font-bold text-white flex items-center gap-2 mb-1">
+                        <span class="text-accent-cyan">#</span> Kenali Jenis & Gejala Perundungan (Bullying)
+                    </h2>
+                    <p class="text-xs text-slate-400">Klik setiap kartu jenis bullying di bawah ini untuk melihat contoh konkret dan cara pencegahannya secara interaktif.</p>
+                </div>
+
+                <!-- Interactive 4 Cards -->
+                <div class="grid grid-cols-4 gap-4 my-auto">
+                    <!-- Card 1 -->
+                    <div onclick="showTeoriDetail('fisik')" class="glass-card p-4 rounded-2xl cursor-pointer group hover:scale-[1.02] border-l-4 border-l-accent-rose">
+                        <div class="w-10 h-10 rounded-lg bg-accent-rose/10 flex items-center justify-center text-accent-rose mb-3 group-hover:bg-accent-rose group-hover:text-white transition-all duration-300">
+                            <i class="fa-solid fa-hand-fist text-base"></i>
+                        </div>
+                        <h3 class="text-sm font-bold text-white group-hover:text-accent-rose transition-colors mb-1">Bullying Fisik</h3>
+                        <p class="text-[11px] text-slate-400 line-clamp-2">Kekerasan yang melibatkan kontak fisik secara sengaja seperti memukul, menendang, atau merusak barang.</p>
+                        <span class="text-[10px] text-accent-rose font-semibold mt-2 inline-flex items-center gap-1">Pelajari lebih lanjut <i class="fa-solid fa-arrow-right"></i></span>
+                    </div>
+
+                    <!-- Card 2 -->
+                    <div onclick="showTeoriDetail('verbal')" class="glass-card p-4 rounded-2xl cursor-pointer group hover:scale-[1.02] border-l-4 border-l-accent-cyan">
+                        <div class="w-10 h-10 rounded-lg bg-accent-cyan/10 flex items-center justify-center text-accent-cyan mb-3 group-hover:bg-accent-cyan group-hover:text-white transition-all duration-300">
+                            <i class="fa-solid fa-comment-slash text-base"></i>
+                        </div>
+                        <h3 class="text-sm font-bold text-white group-hover:text-accent-cyan transition-colors mb-1">Bullying Verbal</h3>
+                        <p class="text-[11px] text-slate-400 line-clamp-2">Penggunaan kata-kata kasar, julukan menghina, intimidasi, atau fitnah untuk menjatuhkan mental korban.</p>
+                        <span class="text-[10px] text-accent-cyan font-semibold mt-2 inline-flex items-center gap-1">Pelajari lebih lanjut <i class="fa-solid fa-arrow-right"></i></span>
+                    </div>
+
+                    <!-- Card 3 -->
+                    <div onclick="showTeoriDetail('sosial')" class="glass-card p-4 rounded-2xl cursor-pointer group hover:scale-[1.02] border-l-4 border-l-accent-violet">
+                        <div class="w-10 h-10 rounded-lg bg-accent-violet/10 flex items-center justify-center text-accent-violet mb-3 group-hover:bg-accent-violet group-hover:text-white transition-all duration-300">
+                            <i class="fa-solid fa-users-slash text-base"></i>
+                        </div>
+                        <h3 class="text-sm font-bold text-white group-hover:text-accent-violet transition-colors mb-1">Bullying Relasional</h3>
+                        <p class="text-[11px] text-slate-400 line-clamp-2">Pelemahan reputasi sosial korban melalui pengucilan, penyebaran rumor jahat, atau manipulasi pertemanan.</p>
+                        <span class="text-[10px] text-accent-violet font-semibold mt-2 inline-flex items-center gap-1">Pelajari lebih lanjut <i class="fa-solid fa-arrow-right"></i></span>
+                    </div>
+
+                    <!-- Card 4 -->
+                    <div onclick="showTeoriDetail('cyber')" class="glass-card p-4 rounded-2xl cursor-pointer group hover:scale-[1.02] border-l-4 border-l-amber-500">
+                        <div class="w-10 h-10 rounded-lg bg-amber-500/10 flex items-center justify-center text-amber-500 mb-3 group-hover:bg-amber-500 group-hover:text-white transition-all duration-300">
+                            <i class="fa-solid fa-laptop-code text-base"></i>
+                        </div>
+                        <h3 class="text-sm font-bold text-white group-hover:text-amber-500 transition-colors mb-1">Cyberbullying</h3>
+                        <p class="text-[11px] text-slate-400 line-clamp-2">Perundungan di dunia maya melalui pesan instan, media sosial, atau platform game dengan menyebar aib.</p>
+                        <span class="text-[10px] text-amber-500 font-semibold mt-2 inline-flex items-center gap-1">Pelajari lebih lanjut <i class="fa-solid fa-arrow-right"></i></span>
+                    </div>
+                </div>
+
+                <!-- Prevention Alert / Strategy Banner -->
+                <div class="bg-gradient-to-r from-accent-cyan/10 to-accent-violet/10 border border-accent-cyan/20 rounded-2xl p-4 flex items-center justify-between">
+                    <div class="flex items-center gap-3">
+                        <div class="w-8 h-8 rounded-full bg-accent-cyan/20 flex items-center justify-center text-accent-cyan">
+                            <i class="fa-solid fa-shield-halved"></i>
+                        </div>
+                        <div>
+                            <h4 class="text-xs font-bold text-white">Strategi Utama Pencegahan (Upstander)</h4>
+                            <p class="text-[10px] text-slate-300">Jadilah <b>Upstander</b> (membela korban) bukan <b>Bystander</b> (diam melihat penindasan).</p>
+                        </div>
+                    </div>
+                    <button onclick="switchTab('simulasi')" class="px-4 py-1.5 rounded-lg bg-accent-cyan hover:bg-cyan-500 text-slate-950 font-bold text-xs flex items-center gap-2 transition-all">
+                        Uji Responsmu di Simulasi <i class="fa-solid fa-angle-right"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- ================= TAB 2: PROSEDUR ================= -->
+            <div id="content-prosedur" class="tab-content w-full h-full flex flex-col justify-between hidden">
+                <div>
+                    <h2 class="text-xl font-bold text-white flex items-center gap-2 mb-1">
+                        <span class="text-accent-cyan">#</span> Alur Penanganan Kasus Bullying di Sekolah
+                    </h2>
+                    <p class="text-xs text-slate-400">Pahami langkah sistematis berikut untuk melaporkan atau menghentikan aksi perundungan dengan aman.</p>
+                </div>
+
+                <!-- Interactive Timeline/Step-by-Step Flow -->
+                <div class="grid grid-cols-4 gap-4 my-auto relative">
+                    <!-- Line connecting cards -->
+                    <div class="absolute top-[28px] left-[12%] right-[12%] h-0.5 bg-gradient-to-r from-accent-cyan via-accent-violet to-accent-emerald z-0"></div>
+
+                    <!-- Step 1 -->
+                    <div class="glass-card p-4 rounded-2xl relative z-10 text-center">
+                        <div class="w-10 h-10 rounded-full bg-slate-900 border-2 border-accent-cyan flex items-center justify-center text-accent-cyan font-bold text-sm mx-auto mb-3 shadow-lg shadow-accent-cyan/20">1</div>
+                        <h3 class="text-xs font-bold text-white mb-1">IDENTIFIKASI</h3>
+                        <p class="text-[10px] text-slate-400 leading-relaxed">Kenali jenis perundungan dan kumpulkan bukti (tangkapan layar, foto, atau saksi mata) dengan tenang.</p>
+                    </div>
+
+                    <!-- Step 2 -->
+                    <div class="glass-card p-4 rounded-2xl relative z-10 text-center">
+                        <div class="w-10 h-10 rounded-full bg-slate-900 border-2 border-accent-violet flex items-center justify-center text-accent-violet font-bold text-sm mx-auto mb-3 shadow-lg shadow-accent-violet/20">2</div>
+                        <h3 class="text-xs font-bold text-white mb-1">LAPORKAN SEGERA</h3>
+                        <p class="text-[10px] text-slate-400 leading-relaxed">Hubungi Guru Bimbingan Konseling (BK), wali kelas, atau tim aduan sekolah melalui kanal rahasia.</p>
+                    </div>
+
+                    <!-- Step 3 -->
+                    <div class="glass-card p-4 rounded-2xl relative z-10 text-center">
+                        <div class="w-10 h-10 rounded-full bg-slate-900 border-2 border-accent-rose flex items-center justify-center text-accent-rose font-bold text-sm mx-auto mb-3 shadow-lg shadow-accent-rose/20">3</div>
+                        <h3 class="text-xs font-bold text-white mb-1">REKONSILIASI & MEDIASI</h3>
+                        <p class="text-[10px] text-slate-400 leading-relaxed">Sekolah melakukan penyelidikan objektif, pembinaan mental pelaku, serta rehabilitasi psikologis korban.</p>
+                    </div>
+
+                    <!-- Step 4 -->
+                    <div class="glass-card p-4 rounded-2xl relative z-10 text-center">
+                        <div class="w-10 h-10 rounded-full bg-slate-900 border-2 border-accent-emerald flex items-center justify-center text-accent-emerald font-bold text-sm mx-auto mb-3 shadow-lg shadow-accent-emerald/20">4</div>
+                        <h3 class="text-xs font-bold text-white mb-1">MONITORING AKTIF</h3>
+                        <p class="text-[10px] text-slate-400 leading-relaxed">Pemantauan pasca-kasus guna memastikan tidak ada aksi balas dendam dan membangun ekosistem aman.</p>
+                    </div>
+                </div>
+
+                <!-- CTA to Emergency Helpline -->
+                <div class="bg-slate-900/50 border border-white/5 rounded-2xl p-3 flex justify-between items-center text-xs">
+                    <span class="text-slate-300 flex items-center gap-2">
+                        <i class="fa-solid fa-phone-volume text-accent-rose animate-bounce"></i> 
+                        Butuh bantuan darurat? Hubungi Layanan BK Sekolah atau Kontak Pengaduan Nasional: <b>Telepon Sahabat Anak (TESA) 129</b>
+                    </span>
+                    <button onclick="switchTab('pengembang')" class="text-accent-cyan font-bold hover:underline">Kontak Konselor Sekolah <i class="fa-solid fa-angle-right"></i></button>
+                </div>
+            </div>
+
+            <!-- ================= TAB 3: SIMULASI ================= -->
+            <div id="content-simulasi" class="tab-content w-full h-full flex flex-col justify-between hidden">
+                <div class="flex justify-between items-start">
+                    <div>
+                        <h2 class="text-xl font-bold text-white flex items-center gap-2 mb-1">
+                            <span class="text-accent-cyan">#</span> Interactive Scenario: Pengambil Keputusan (Upstander)
+                        </h2>
+                        <p class="text-xs text-slate-400">Pilih skenario kasus di bawah dan tentukan langkahmu. Perhatikan pergerakan <b>"Empati Meter"</b>-mu!</p>
+                    </div>
+                    <!-- Empati & Safety Meter UI -->
+                    <div class="flex items-center gap-4 bg-slate-900 p-2 rounded-xl border border-white/5">
+                        <div class="text-right">
+                            <p class="text-[9px] text-slate-400 uppercase font-bold tracking-wider">Empati & Keamanan Sekolah</p>
+                            <p id="score-text" class="text-sm font-bold text-accent-emerald">Solidaritas Tinggi: 100%</p>
+                        </div>
+                        <div class="w-24 h-3 bg-slate-800 rounded-full overflow-hidden border border-white/5">
+                            <div id="score-bar" class="h-full bg-gradient-to-r from-accent-cyan to-accent-emerald transition-all duration-500" style="width: 100%;"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Simulation Interactive Interface -->
+                <div class="grid grid-cols-12 gap-5 my-auto h-[60%]">
+                    <!-- Left column: Scenario Graphics and Text -->
+                    <div class="col-span-6 glass-card p-4 rounded-2xl flex flex-col justify-between h-full relative overflow-hidden">
+                        <!-- Simulated Scene Render -->
+                        <div class="h-28 bg-gradient-to-br from-slate-900 to-slate-950 rounded-xl flex items-center justify-center border border-white/5 relative">
+                            <!-- Background pattern/graphic -->
+                            <div class="absolute inset-0 opacity-10 bg-[radial-gradient(#06b6d4_1px,transparent_1px)] [background-size:16px_16px]"></div>
+                            <!-- Icon Representing the Scenario -->
+                            <div class="text-center z-10 flex flex-col items-center">
+                                <span id="scenario-icon" class="w-12 h-12 rounded-full bg-accent-rose/20 flex items-center justify-center text-accent-rose text-xl mb-1 border border-accent-rose/30">
+                                    <i class="fa-solid fa-message"></i>
+                                </span>
+                                <span id="scenario-badge" class="text-[9px] font-bold tracking-wider bg-accent-rose/20 text-accent-rose px-2 py-0.5 rounded-full uppercase">KASUS CYBERBULLYING</span>
+                            </div>
+                        </div>
+
+                        <!-- Scenario Description -->
+                        <div class="flex-1 mt-3 flex flex-col justify-center">
+                            <p id="scenario-desc" class="text-xs text-slate-200 leading-relaxed font-medium">
+                                "Seseorang mengirimkan foto editan berwajah aneh teman sekelasmu di grup chat WhatsApp angkatan. Puluhan siswa mulai mengirimkan emoji tertawa dan stiker mengejek."
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Right column: Interactive Choice Buttons & Result Feedback -->
+                    <div class="col-span-6 flex flex-col gap-2.5 h-full justify-between">
+                        <!-- Choices (Swapped dynamically by Javascript) -->
+                        <div id="choices-container" class="flex flex-col gap-2 flex-1 justify-center">
+                            <button onclick="makeChoice(1)" class="w-full text-left p-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-slate-200 hover:text-white border border-white/5 hover:border-accent-cyan/50 text-xs flex items-center gap-3 transition-all duration-200">
+                                <span class="w-6 h-6 rounded-lg bg-accent-cyan/10 text-accent-cyan font-bold text-center flex items-center justify-center text-xs">A</span>
+                                <span class="flex-1">Mengabaikan grup chat agar tidak ikut terlibat konflik sosial.</span>
+                            </button>
+                            <button onclick="makeChoice(2)" class="w-full text-left p-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-slate-200 hover:text-white border border-white/5 hover:border-accent-cyan/50 text-xs flex items-center gap-3 transition-all duration-200">
+                                <span class="w-6 h-6 rounded-lg bg-accent-cyan/10 text-accent-cyan font-bold text-center flex items-center justify-center text-xs">B</span>
+                                <span class="flex-1">Menulis pesan di grup meminta mereka berhenti, lalu menyemangati korban via PC.</span>
+                            </button>
+                            <button onclick="makeChoice(3)" class="w-full text-left p-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-slate-200 hover:text-white border border-white/5 hover:border-accent-cyan/50 text-xs flex items-center gap-3 transition-all duration-200">
+                                <span class="w-6 h-6 rounded-lg bg-accent-cyan/10 text-accent-cyan font-bold text-center flex items-center justify-center text-xs">C</span>
+                                <span class="flex-1">Ikut tertawa dan membagikan ulang foto tersebut ke lingkaran pertemanan lain.</span>
+                            </button>
+                        </div>
+
+                        <!-- Scenario Navigator & Feedback Card -->
+                        <div id="feedback-panel" class="hidden p-3 rounded-xl bg-slate-900/90 border border-white/10 flex items-start gap-2.5">
+                            <div id="feedback-status-icon" class="w-8 h-8 rounded-full bg-accent-emerald/20 text-accent-emerald flex items-center justify-center shrink-0 mt-0.5">
+                                <i class="fa-solid fa-circle-check"></i>
+                            </div>
+                            <div class="flex-1">
+                                <h4 id="feedback-title" class="text-xs font-bold text-white">Keputusan Hebat!</h4>
+                                <p id="feedback-text" class="text-[10px] text-slate-300 leading-normal mt-0.5">Menunjukkan empati secara langsung dan memihak pada kebenaran menghancurkan spiral penindasan digital.</p>
+                            </div>
+                        </div>
+
+                        <!-- Next & Reset Buttons for Simulation -->
+                        <div class="flex items-center justify-between gap-3">
+                            <button onclick="resetSimulation()" class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-slate-300 hover:text-white border border-white/5 text-xs font-semibold flex items-center gap-2 transition-all">
+                                <i class="fa-solid fa-rotate-left"></i> Atur Ulang Skenario
+                            </button>
+                            <button id="next-scenario-btn" onclick="nextScenario()" class="px-4 py-2 rounded-xl bg-accent-cyan hover:bg-cyan-500 text-slate-950 text-xs font-bold flex items-center gap-2 transition-all shadow-lg shadow-accent-cyan/10">
+                                Skenario Berikutnya <i class="fa-solid fa-angles-right"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Simulation Footer Tips -->
+                <div class="text-[10px] text-slate-500 text-center">
+                    Simulasi interaktif ini diadaptasi dari kejadian nyata di lingkungan sekolah tingkat menengah atas.
+                </div>
+            </div>
+
+            <!-- ================= TAB 4: LKPD ================= -->
+            <div id="content-lkpd" class="tab-content w-full h-full flex flex-col justify-between hidden">
+                <div class="flex justify-between items-start">
+                    <div>
+                        <h2 class="text-xl font-bold text-white flex items-center gap-2 mb-1">
+                            <span class="text-accent-cyan">#</span> LKPD: Lembar Kerja Peserta Didik Digital
+                        </h2>
+                        <p class="text-xs text-slate-400">Kerjakan asesmen mandiri berikut. Hasil evaluasi akan merefleksikan tingkat pemahaman karaktermu.</p>
+                    </div>
+                    <!-- LKPD score badge -->
+                    <div id="lkpd-result-badge" class="hidden px-3 py-1.5 rounded-xl bg-accent-violet/20 border border-accent-violet/30 text-accent-violet text-xs font-bold">
+                        Skor Evaluasi: <span id="lkpd-score">0</span>/100
+                    </div>
+                </div>
+
+                <!-- Interactive Quiz Form / Questions Grid -->
+                <form id="lkpd-form" onsubmit="submitLKPD(event)" class="grid grid-cols-2 gap-4 my-auto h-[60%] overflow-y-auto custom-scrollbar pr-2">
+                    
+                    <!-- Question 1 -->
+                    <div class="glass-card p-3.5 rounded-xl">
+                        <span class="text-[9px] font-bold text-accent-cyan bg-accent-cyan/10 px-2 py-0.5 rounded-full uppercase">Pertanyaan 1</span>
+                        <p class="text-[11px] text-slate-200 font-semibold my-2">Ketika melihat teman dikucilkan saat kerja kelompok, sikap "Upstander" terbaik adalah...</p>
+                        <div class="space-y-1.5">
+                            <label class="flex items-center gap-2 p-2 rounded-lg bg-slate-900/60 border border-white/5 hover:border-white/10 cursor-pointer text-[10px] text-slate-300">
+                                <input type="radio" name="q1" value="A" class="accent-accent-cyan" required>
+                                <span>Membiarkannya agar tidak merusak dinamika kelompok mayoritas.</span>
+                            </label>
+                            <label class="flex items-center gap-2 p-2 rounded-lg bg-slate-900/60 border border-white/5 hover:border-white/10 cursor-pointer text-[10px] text-slate-300">
+                                <input type="radio" name="q1" value="B" class="accent-accent-cyan">
+                                <span>Mengajaknya bergabung dengan ramah dan membagi peran tugas secara adil.</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Question 2 -->
+                    <div class="glass-card p-3.5 rounded-xl">
+                        <span class="text-[9px] font-bold text-accent-violet bg-accent-violet/10 px-2 py-0.5 rounded-full uppercase">Pertanyaan 2</span>
+                        <p class="text-[11px] text-slate-200 font-semibold my-2">Sebutan bagi orang yang tahu kejadian bullying namun memilih berdiam diri disebut...</p>
+                        <div class="space-y-1.5">
+                            <label class="flex items-center gap-2 p-2 rounded-lg bg-slate-900/60 border border-white/5 hover:border-white/10 cursor-pointer text-[10px] text-slate-300">
+                                <input type="radio" name="q2" value="A" class="accent-accent-cyan" required>
+                                <span>Bystander (Penonton pasif)</span>
+                            </label>
+                            <label class="flex items-center gap-2 p-2 rounded-lg bg-slate-900/60 border border-white/5 hover:border-white/10 cursor-pointer text-[10px] text-slate-300">
+                                <input type="radio" name="q2" value="B" class="accent-accent-cyan">
+                                <span>Upstander (Pembela aktif)</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Question 3 -->
+                    <div class="glass-card p-3.5 rounded-xl">
+                        <span class="text-[9px] font-bold text-accent-rose bg-accent-rose/10 px-2 py-0.5 rounded-full uppercase">Pertanyaan 3</span>
+                        <p class="text-[11px] text-slate-200 font-semibold my-2">Berikut ini adalah tindakan yang TIDAK termasuk cyberbullying...</p>
+                        <div class="space-y-1.5">
+                            <label class="flex items-center gap-2 p-2 rounded-lg bg-slate-900/60 border border-white/5 hover:border-white/10 cursor-pointer text-[10px] text-slate-300">
+                                <input type="radio" name="q3" value="A" class="accent-accent-cyan" required>
+                                <span>Mengirim pesan dukungan privat kepada teman yang sedang sedih.</span>
+                            </label>
+                            <label class="flex items-center gap-2 p-2 rounded-lg bg-slate-900/60 border border-white/5 hover:border-white/10 cursor-pointer text-[10px] text-slate-300">
+                                <input type="radio" name="q3" value="B" class="accent-accent-cyan">
+                                <span>Membuat meme ejekan menggunakan wajah teman tanpa izinnya.</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Question 4 -->
+                    <div class="glass-card p-3.5 rounded-xl">
+                        <span class="text-[9px] font-bold text-amber-500 bg-amber-500/10 px-2 py-0.5 rounded-full uppercase">Pertanyaan 4</span>
+                        <p class="text-[11px] text-slate-200 font-semibold my-2">Apa peran utama guru Bimbingan dan Konseling (BK) jika kamu melapor kasus perundungan?</p>
+                        <div class="space-y-1.5">
+                            <label class="flex items-center gap-2 p-2 rounded-lg bg-slate-900/60 border border-white/5 hover:border-white/10 cursor-pointer text-[10px] text-slate-300">
+                                <input type="radio" name="q4" value="A" class="accent-accent-cyan" required>
+                                <span>Menghukum pelaku di depan umum agar jera seketika.</span>
+                            </label>
+                            <label class="flex items-center gap-2 p-2 rounded-lg bg-slate-900/60 border border-white/5 hover:border-white/10 cursor-pointer text-[10px] text-slate-300">
+                                <input type="radio" name="q4" value="B" class="accent-accent-cyan">
+                                <span>Memberikan perlindungan rahasia, mediasi, serta rehabilitasi psikologis korban dan pelaku.</span>
+                            </label>
+                        </div>
+                    </div>
+
+                </form>
+
+                <!-- Actions for LKPD -->
+                <div class="flex items-center justify-between border-t border-white/5 pt-3">
+                    <span id="lkpd-status" class="text-[11px] text-slate-400">Isi semua jawaban untuk melihat kalkulasi nilai karaktermu.</span>
+                    <div class="flex items-center gap-2">
+                        <button type="button" onclick="resetLKPD()" class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-slate-300 hover:text-white border border-white/5 text-xs font-semibold flex items-center gap-2 transition-all">
+                            <i class="fa-solid fa-rotate-left"></i> Bersihkan Jawaban
+                        </button>
+                        <button type="submit" form="lkpd-form" class="px-5 py-2 rounded-xl bg-accent-violet hover:bg-violet-500 text-white text-xs font-bold flex items-center gap-2 transition-all shadow-lg shadow-accent-violet/20">
+                            <i class="fa-solid fa-square-check"></i> Kirim & Hitung Skor
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ================= TAB 5: PENGEMBANG ================= -->
+            <div id="content-pengembang" class="tab-content w-full h-full flex flex-col justify-between hidden">
+                <div>
+                    <h2 class="text-xl font-bold text-white flex items-center gap-2 mb-1">
+                        <span class="text-accent-cyan">#</span> Profil Pengembang & Ruang BK Digital
+                    </h2>
+                    <p class="text-xs text-slate-400">Hubungi guru konseling untuk konsultasi interaktif secara privat, nyaman, dan rahasia.</p>
+                </div>
+
+                <!-- Developer Profile Card -->
+                <div class="glass-card p-5 rounded-2xl my-auto grid grid-cols-12 gap-6 items-center">
+                    
+                    <!-- Left: Avatar/Profile Frame with high details -->
+                    <div class="col-span-4 flex flex-col items-center justify-center relative">
+                        <div class="w-32 h-32 rounded-2xl bg-gradient-to-br from-accent-cyan to-accent-violet p-1 shadow-xl relative group">
+                            <!-- Premium Teacher Graphic Avatar Frame -->
+                            <div class="w-full h-full bg-slate-900 rounded-xl overflow-hidden flex items-center justify-center">
+                                <svg viewBox="0 0 100 100" class="w-24 h-24 text-slate-400">
+                                    <path fill="currentColor" d="M50 50c11 0 20-9 20-20s-9-20-20-20-20 9-20 20 9 20 20 20zm0 6c-15 0-45 7.5-45 22.5V84h90v-5.5C95 63.5 65 56 50 56z"/>
+                                </svg>
+                            </div>
+                        </div>
+                        <span class="text-[10px] font-bold text-accent-cyan bg-accent-cyan/10 border border-accent-cyan/20 px-3 py-1 rounded-full uppercase tracking-wider mt-3">Konselor Sekolah</span>
+                    </div>
+
+                    <!-- Right: Profile Info Bio -->
+                    <div class="col-span-8 space-y-3">
+                        <div>
+                            <h3 class="text-lg font-extrabold text-white">I Nyoman Yoga Aruna, S.Pd</h3>
+                            <p class="text-xs text-accent-cyan font-medium">Guru Bimbingan dan Konseling (BK)</p>
+                        </div>
+                        
+                        <p class="text-[11px] text-slate-300 leading-relaxed">
+                            "Menyediakan ruang aman untuk mendengarkan, membimbing, dan mendukung perkembangan emosional, sosial, serta akademik seluruh siswa. Kamu tidak sendirian dalam menghadapi perundungan. Mari wujudkan ekosistem sekolah ramah anak dan bebas bully."
+                        </p>
+
+                        <div class="flex items-center gap-2 pt-1.5">
+                            <button onclick="playInteractiveSpeech()" class="px-3.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-white/5 text-[10px] font-bold text-slate-200 flex items-center gap-1.5 transition-all">
+                                <i class="fa-solid fa-bullhorn text-accent-cyan"></i> Dengarkan Pesan Guru
+                            </button>
+                            <button onclick="showAduanModal()" class="px-3.5 py-1.5 rounded-lg bg-accent-cyan hover:bg-cyan-500 text-slate-950 text-[10px] font-extrabold flex items-center gap-1.5 transition-all">
+                                <i class="fa-solid fa-paper-plane"></i> Kirim Pesan Aduan BK
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Footer Copyright & Metadata -->
+                <div class="flex items-center justify-between text-[10px] text-slate-500 border-t border-white/5 pt-2">
+                    <span>Sistem BK Digital © 2026 • Dirancang untuk Kurikulum Merdeka</span>
+                    <span>Kabupaten Buleleng, Bali, Indonesia</span>
+                </div>
+            </div>
+
+        </main>
+
+        <!-- CONTROL BAR (Bottom Utilities) -->
+        <footer class="h-12 px-6 border-t border-white/5 flex items-center justify-between bg-slate-950/80 z-10 relative text-xs">
+            <div class="text-slate-400 font-medium">
+                Sistem Deteksi Perundungan - Lab Maya Mandiri Fase E/F
+            </div>
+            
+            <div class="flex items-center gap-3">
+                <button onclick="globalReset()" class="px-4 py-1.5 rounded-xl bg-accent-rose/15 hover:bg-accent-rose/30 text-accent-rose hover:text-white border border-accent-rose/30 font-bold tracking-wide transition-all duration-300 flex items-center gap-2">
+                    <i class="fa-solid fa-triangle-exclamation"></i> RESET LAB MAYA
+                </button>
+            </div>
+        </footer>
+
+    </div>
+
+    <!-- ================= INTERACTIVE DETAILED MODALS ================= -->
+    <!-- Teori Modal Detail -->
+    <div id="teori-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-md">
+        <div class="glass-panel w-full max-w-lg rounded-2xl border border-white/10 p-6 shadow-2xl relative">
+            <button onclick="closeTeoriModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-white flex items-center justify-center transition-all">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <div class="flex items-center gap-3 mb-4">
+                <div id="modal-icon-bg" class="w-12 h-12 rounded-xl flex items-center justify-center text-xl text-white">
+                    <i id="modal-icon" class="fa-solid fa-circle"></i>
+                </div>
+                <div>
+                    <h3 id="modal-title" class="text-base font-extrabold text-white">Judul Detail Teori</h3>
+                    <p class="text-[10px] font-bold text-accent-cyan uppercase tracking-wider">Edu-Aksi Stop Bullying</p>
+                </div>
+            </div>
+            <div class="space-y-3.5 text-xs text-slate-300 leading-relaxed">
+                <div>
+                    <h4 class="font-bold text-white mb-1"><i class="fa-solid fa-magnifying-glass"></i> Contoh Riil di Lapangan:</h4>
+                    <p id="modal-example">Deskripsi contoh konkret...</p>
+                </div>
+                <div>
+                    <h4 class="font-bold text-white mb-1"><i class="fa-solid fa-lightbulb"></i> Cara Mengatasi & Mencegah:</h4>
+                    <p id="modal-prevention">Langkah konkrit penanggulangan...</p>
+                </div>
+            </div>
+            <div class="mt-5 text-right">
+                <button onclick="closeTeoriModal()" class="px-5 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-bold text-xs transition-all">
+                    Tutup Pembelajaran
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Help Modal -->
+    <div id="help-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-md">
+        <div class="glass-panel w-full max-w-md rounded-2xl border border-white/10 p-6 shadow-2xl">
+            <h3 class="text-base font-extrabold text-white flex items-center gap-2 mb-3">
+                <i class="fa-solid fa-circle-question text-accent-cyan"></i> Petunjuk Eksplorasi Lab Maya
+            </h3>
+            <ul class="text-xs text-slate-300 space-y-2.5 leading-relaxed">
+                <li class="flex gap-2"><span class="text-accent-cyan font-bold">1.</span> <b>Tab Teori:</b> Klik setiap jenis kartu untuk mempelajari karakteristik perundungan secara saksama.</li>
+                <li class="flex gap-2"><span class="text-accent-cyan font-bold">2.</span> <b>Tab Prosedur:</b> Pelajari rantai koordinasi pelaporan kasus kekerasan agar tangguh melindungi diri sendiri dan kawan.</li>
+                <li class="flex gap-2"><span class="text-accent-cyan font-bold">3.</span> <b>Tab Simulasi:</b> Uji mental dan refleks kepedulian sosialmu. Pilihlah jalan keputusan yang paling bijak.</li>
+                <li class="flex gap-2"><span class="text-accent-cyan font-bold">4.</span> <b>Tab LKPD:</b> Uji hasil belajar teorimu, isi seluruh asesmen digital dan hitung skor total kecerdasan emosionalmu.</li>
+                <li class="flex gap-2"><span class="text-accent-cyan font-bold">5.</span> <b>Pengembang:</b> Hubungi Tim Guru BK jika kamu merasa butuh konseling secara pribadi atau krisis.</li>
+            </ul>
+            <div class="mt-5 text-right">
+                <button onclick="closeHelpModal()" class="px-5 py-2 rounded-xl bg-accent-cyan text-slate-950 font-bold text-xs transition-all">
+                    Saya Paham, Mulai!
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Aduan BK Modal -->
+    <div id="aduan-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-md">
+        <div class="glass-panel w-full max-w-md rounded-2xl border border-white/10 p-6 shadow-2xl relative">
+            <button onclick="closeAduanModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-white flex items-center justify-center transition-all">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <h3 class="text-base font-extrabold text-white flex items-center gap-2 mb-2">
+                <i class="fa-solid fa-paper-plane text-accent-cyan"></i> Kirim Aduan Konseling Rahasia
+            </h3>
+            <p class="text-[10px] text-slate-400 mb-4">Aduanmu dijamin 100% aman dan hanya dibaca oleh Guru BK I Nyoman Yoga Aruna, S.Pd.</p>
+            
+            <form onsubmit="submitAduan(event)" class="space-y-3 text-xs">
+                <div>
+                    <label class="block text-slate-300 font-bold mb-1">Nama Lengkap (Boleh Anonim)</label>
+                    <input type="text" placeholder="Masukkan nama atau tulis Anonim" class="w-full bg-slate-900 border border-white/10 rounded-lg p-2 text-white focus:outline-none focus:border-accent-cyan">
+                </div>
+                <div>
+                    <label class="block text-slate-300 font-bold mb-1">Kelas (Fase E / F)</label>
+                    <input type="text" placeholder="Contoh: X-A atau XI-IPS 1" class="w-full bg-slate-900 border border-white/10 rounded-lg p-2 text-white focus:outline-none focus:border-accent-cyan">
+                </div>
+                <div>
+                    <label class="block text-slate-300 font-bold mb-1">Detail Masalah / Kronologi</label>
+                    <textarea rows="3" placeholder="Tulis rincian kejadian dengan jujur..." class="w-full bg-slate-900 border border-white/10 rounded-lg p-2 text-white focus:outline-none focus:border-accent-cyan custom-scrollbar" required></textarea>
+                </div>
+                <div class="text-right pt-2">
+                    <button type="submit" class="px-5 py-2 rounded-xl bg-accent-cyan text-slate-950 font-extrabold transition-all shadow-lg shadow-accent-cyan/10">
+                        Kirim Laporan BK
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Alert Toast Message -->
+    <div id="toast-msg" class="hidden fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-5 py-2.5 rounded-xl bg-slate-900 border border-accent-cyan text-accent-cyan text-xs font-bold shadow-2xl flex items-center gap-2 transition-all">
+        <i class="fa-solid fa-circle-info"></i> <span id="toast-text">Pesan berhasil dikirim!</span>
+    </div>
+
+    <!-- JAVASCRIPT SYSTEM LOGIC -->
+    <script>
+        // SOUND SYSTEM (Web Audio API Synthesizer)
+        let isSoundEnabled = true;
+        let audioCtx = null;
+
+        function initAudio() {
+            if (!audioCtx) {
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            }
+        }
+
+        // Play customizable synthesizer sounds
+        function playSound(type) {
+            if (!isSoundEnabled) return;
+            initAudio();
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+
+            if (type === 'click') {
+                // Short light tap/chime sound
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(800, audioCtx.currentTime);
+                osc.frequency.exponentialRampToValueAtTime(1200, audioCtx.currentTime + 0.08);
+                gain.gain.setValueAtTime(0.1, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.1);
+                osc.start();
+                osc.stop(audioCtx.currentTime + 0.1);
+            } 
+            else if (type === 'success') {
+                // Happy twin notes
+                osc.type = 'triangle';
+                osc.frequency.setValueAtTime(600, audioCtx.currentTime);
+                osc.frequency.setValueAtTime(900, audioCtx.currentTime + 0.1);
+                gain.gain.setValueAtTime(0.15, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.3);
+                osc.start();
+                osc.stop(audioCtx.currentTime + 0.3);
+            } 
+            else if (type === 'error') {
+                // Deep buzzer
+                osc.type = 'sawtooth';
+                osc.frequency.setValueAtTime(220, audioCtx.currentTime);
+                osc.frequency.linearRampToValueAtTime(150, audioCtx.currentTime + 0.2);
+                gain.gain.setValueAtTime(0.12, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.25);
+                osc.start();
+                osc.stop(audioCtx.currentTime + 0.25);
+            } 
+            else if (type === 'reset') {
+                // Ascending swish sweep
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(1500, audioCtx.currentTime);
+                osc.frequency.exponentialRampToValueAtTime(200, audioCtx.currentTime + 0.4);
+                gain.gain.setValueAtTime(0.1, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.4);
+                osc.start();
+                osc.stop(audioCtx.currentTime + 0.4);
+            }
+        }
+
+        // Toggle Sound State
+        function toggleSound() {
+            isSoundEnabled = !isSoundEnabled;
+            const icon = document.getElementById('sound-icon');
+            if (isSoundEnabled) {
+                icon.className = 'fa-solid fa-volume-high text-xs';
+                playSound('click');
+                showToast("Sistem Audio Diaktifkan");
+            } else {
+                icon.className = 'fa-solid fa-volume-xmark text-xs text-accent-rose';
+                showToast("Sistem Audio Dinonaktifkan");
+            }
+        }
+
+        // TAB SWITCHING
+        function switchTab(tabId) {
+            playSound('click');
+            // Hide all tabs
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+            // Remove active classes on navigation
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.className = "tab-btn px-4 py-2 rounded-xl text-xs font-semibold tracking-wider transition-all duration-300 flex items-center gap-2 text-slate-400 hover:text-white";
+            });
+
+            // Show target tab
+            const targetContent = document.getElementById('content-' + tabId);
+            if (targetContent) targetContent.classList.remove('hidden');
+
+            // Apply style on active button
+            const activeBtn = document.getElementById('tab-' + tabId);
+            if (activeBtn) {
+                activeBtn.className = "tab-btn active px-4 py-2 rounded-xl text-xs font-semibold tracking-wider transition-all duration-300 flex items-center gap-2 text-accent-cyan bg-white/5 border border-accent-cyan/20";
+            }
+        }
+
+        // TEORI CARDS DETAILS
+        const teoriDatabase = {
+            fisik: {
+                title: "Bullying Fisik",
+                icon: "fa-hand-fist",
+                colorClass: "bg-accent-rose",
+                example: "Memukul, meludahi, merampas atau merusak properti/tas sekolah kawan secara paksa, menjegal kaki orang lain hingga terjatuh dengan sengaja.",
+                prevention: "Bina pertahanan diri non-kekerasan, segera menjauh ke area ramai, dokumentasikan tanda fisik luka jika ada, serta laporkan secepatnya kepada tim keamanan sekolah atau BK."
+            },
+            verbal: {
+                title: "Bullying Verbal",
+                icon: "fa-comment-slash",
+                colorClass: "bg-accent-cyan",
+                example: "Memanggil dengan nama panggilan jelek orang tua, rasisme, menghina keterbatasan ekonomi, menyebarkan gosip bohong di kelas, mengancam secara kata-kata.",
+                prevention: "Tanggapi dengan tatapan tenang dan tegas tanpa emosi kemarahan. Tunjukkan bahwa kata-kata mereka tidak berdaya merusak harga dirimu. Catat waktu kejadian serta pelakunya."
+            },
+            sosial: {
+                title: "Bullying Relasional / Sosial",
+                icon: "fa-users-slash",
+                colorClass: "bg-accent-violet",
+                example: "Sengaja tidak membagikan info kelompok belajar kepada satu siswa tertentu, menyebarkan rumor rahasia bohong agar korban dijauhi seluruh kelas.",
+                prevention: "Peluas lingkar persahabatan di luar kelas atau organisasi sekolah (ekskul). Upstander yang melihat harus berani merangkul korban masuk kembali ke pergaulan belajar."
+            },
+            cyber: {
+                title: "Cyberbullying",
+                icon: "fa-laptop-code",
+                colorClass: "bg-amber-500",
+                example: "Menghasut kelompok untuk membenci akun korban, menyebar foto pribadi korban dengan editan meme yang mempermalukan korban di platform sosial media.",
+                prevention: "Gunakan fitur 'Block' & 'Report' di platform digital. Jangan membalas di kolom komentar. Ambil tangkapan layar (screenshot) sebagai barang bukti tak terbantahkan untuk diserahkan ke Guru BK."
+            }
+        };
+
+        function showTeoriDetail(key) {
+            playSound('click');
+            const data = teoriDatabase[key];
+            if (!data) return;
+
+            document.getElementById('modal-title').innerText = data.title;
+            document.getElementById('modal-icon').className = `fa-solid ${data.icon}`;
+            
+            const iconBg = document.getElementById('modal-icon-bg');
+            iconBg.className = `w-12 h-12 rounded-xl flex items-center justify-center text-xl text-white ${data.colorClass}`;
+
+            document.getElementById('modal-example').innerText = data.example;
+            document.getElementById('modal-prevention').innerText = data.prevention;
+
+            document.getElementById('teori-modal').classList.remove('hidden');
+        }
+
+        function closeTeoriModal() {
+            playSound('click');
+            document.getElementById('teori-modal').classList.add('hidden');
+        }
+
+        // HELP SYSTEM
+        function showHelpModal() {
+            playSound('click');
+            document.getElementById('help-modal').classList.remove('hidden');
+        }
+        function closeHelpModal() {
+            playSound('click');
+            document.getElementById('help-modal').classList.add('hidden');
+        }
+
+        // SIMULATION SYSTEM
+        let currentScenarioIndex = 0;
+        let schoolEmpatiScore = 100;
+
+        const scenarios = [
+            {
+                badge: "Kasus Cyberbullying",
+                badgeClass: "bg-accent-rose/20 text-accent-rose border border-accent-rose/30",
+                icon: "fa-message",
+                iconClass: "text-accent-rose bg-accent-rose/20 border border-accent-rose/30",
+                desc: "Seseorang mengirimkan foto editan berwajah aneh teman sekelasmu di grup chat WhatsApp angkatan. Puluhan siswa mulai mengirimkan emoji tertawa dan stiker mengejek.",
+                choices: [
+                    {
+                        text: "Mengabaikan chat agar aman & tidak terseret pusaran konflik sosial.",
+                        feedbackTitle: "Sikap Bystander Pasif!",
+                        feedbackText: "Meskipun aman bagimu, berdiam diri membuat pelaku merasa tindakannya wajar. Skor Keamanan menurun.",
+                        scoreImpact: -20,
+                        isSuccess: false
+                    },
+                    {
+                        text: "Menulis pesan tegas agar berhenti mengejek, lalu menyemangati korban via pesan pribadi.",
+                        feedbackTitle: "Sikap Upstander Hebat!",
+                        feedbackText: "Kamu adalah pembela tangguh! Memberhentikan pelaku di grup dan mendukung mental korban sangat efektif.",
+                        scoreImpact: 15,
+                        isSuccess: true
+                    },
+                    {
+                        text: "Ikut tertawa dan membagikan kembali foto tersebut ke grup ekstrakurikuler lain.",
+                        feedbackTitle: "Terlibat Sebagai Pelaku!",
+                        feedbackText: "Kamu memperparah penderitaan korban. Tindakan menyebarluaskan aib digital melanggar etika siber berat.",
+                        scoreImpact: -50,
+                        isSuccess: false
+                    }
+                ]
+            },
+            {
+                badge: "Kasus Bullying Fisik & Sosial",
+                badgeClass: "bg-accent-violet/20 text-accent-violet border border-accent-violet/30",
+                icon: "fa-user-ninja",
+                iconClass: "text-accent-violet bg-accent-violet/20 border border-accent-violet/30",
+                desc: "Di kantin, sekelompok siswa sengaja menyembunyikan kotak bekal seorang siswa pendiam, menertawakannya saat dia mencari, lalu mendorongnya perlahan saat menagih bekalnya.",
+                choices: [
+                    {
+                        text: "Menghampiri korban, mengajaknya makan bersama di mejamu, lalu melaporkan ini diam-diam ke Guru BK.",
+                        feedbackTitle: "Solutif & Berani!",
+                        feedbackText: "Merangkul korban di ruang publik menurunkan intensitas pengucilan sosial secara signifikan.",
+                        scoreImpact: 20,
+                        isSuccess: true
+                    },
+                    {
+                        text: "Merekam kejadian secara sembunyi-sembunyi menggunakan HP untuk diviralkan tanpa izin korban.",
+                        feedbackTitle: "Sensasional & Berbahaya!",
+                        feedbackText: "Membuat video tanpa mediasi hanya akan mempermalukan korban lebih dalam dan memicu eskalasi dendam.",
+                        scoreImpact: -15,
+                        isSuccess: false
+                    },
+                    {
+                        text: "Segera memanggil petugas kantin atau guru piket yang berada paling dekat dengan TKP.",
+                        feedbackTitle: "Langkah Tanggap!",
+                        feedbackText: "Melibatkan figur otoritas dengan cepat mencegah eskalasi kekerasan fisik yang lebih parah.",
+                        scoreImpact: 15,
+                        isSuccess: true
+                    }
+                ]
+            },
+            {
+                badge: "Kasus Bullying Verbal",
+                badgeClass: "bg-amber-500/20 text-amber-500 border border-amber-500/30",
+                icon: "fa-volume-xmark",
+                iconClass: "text-amber-500 bg-amber-500/20 border border-amber-500/30",
+                desc: "Setiap kali seorang siswa maju mempresentasikan tugasnya di depan kelas, beberapa murid di barisan belakang selalu meniru cara bicaranya yang gagap sebagai bahan lelucon.",
+                choices: [
+                    {
+                        text: "Ikut tertawa pelan agar tidak dianggap aneh dan canggung oleh barisan belakang.",
+                        feedbackTitle: "Mendukung Tekanan Teman Sebaya!",
+                        feedbackText: "Ikut tertawa melegitimasi aksi merendahkan orang lain. Rasa percaya diri korban luntur seketika.",
+                        scoreImpact: -25,
+                        isSuccess: false
+                    },
+                    {
+                        text: "Mendatangi siswa di barisan belakang setelah kelas selesai, lalu menegurnya secara personal.",
+                        feedbackTitle: "Diplomatis & Bijaksana!",
+                        feedbackText: "Menegur secara personal tanpa memojokkan di depan kelas memicu refleksi tulus dari pelaku.",
+                        scoreImpact: 20,
+                        isSuccess: true
+                    },
+                    {
+                        text: "Menyela ejekan mereka saat presentasi berlangsung dengan mendukung pemateri kelas.",
+                        feedbackTitle: "Upstander Pemberani!",
+                        feedbackText: "Menghentikan ejekan secara langsung di forum menunjukkan integritas kepemimpinan yang luar biasa.",
+                        scoreImpact: 25,
+                        isSuccess: true
+                    }
+                ]
+            }
+        ];
+
+        function loadScenario() {
+            const scenario = scenarios[currentScenarioIndex];
+            
+            // Update badge, icon, and description
+            document.getElementById('scenario-badge').innerText = scenario.badge;
+            document.getElementById('scenario-badge').className = `text-[9px] font-bold tracking-wider px-2 py-0.5 rounded-full uppercase ${scenario.badgeClass}`;
+            
+            document.getElementById('scenario-icon').className = `w-12 h-12 rounded-full flex items-center justify-center text-xl mb-1 ${scenario.iconClass}`;
+            document.getElementById('scenario-icon').innerHTML = `<i class="fa-solid ${scenario.icon}"></i>`;
+            
+            document.getElementById('scenario-desc').innerText = scenario.desc;
+
+            // Render Choices
+            const container = document.getElementById('choices-container');
+            container.innerHTML = "";
+            scenario.choices.forEach((choice, idx) => {
+                const char = String.fromCharCode(65 + idx); // A, B, C
+                const btn = document.createElement('button');
+                btn.className = "w-full text-left p-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-slate-200 hover:text-white border border-white/5 hover:border-accent-cyan/50 text-xs flex items-center gap-3 transition-all duration-200";
+                btn.onclick = () => makeChoice(idx);
+                btn.innerHTML = `
+                    <span class="w-6 h-6 rounded-lg bg-accent-cyan/10 text-accent-cyan font-bold text-center flex items-center justify-center text-xs shrink-0">${char}</span>
+                    <span class="flex-1">${choice.text}</span>
+                `;
+                container.appendChild(btn);
+            });
+
+            // Hide feedback panel
+            document.getElementById('feedback-panel').classList.add('hidden');
+        }
+
+        function makeChoice(index) {
+            const scenario = scenarios[currentScenarioIndex];
+            const choice = scenario.choices[index];
+
+            // Adjust Empati Score (clamp between 0 - 100)
+            schoolEmpatiScore = Math.max(0, Math.min(100, schoolEmpatiScore + choice.scoreImpact));
+            
+            // Play Sound based on choice consequence
+            if (choice.isSuccess) {
+                playSound('success');
+            } else {
+                playSound('error');
+            }
+
+            // Update UI Score
+            document.getElementById('score-text').innerText = `Solidaritas Tinggi: ${schoolEmpatiScore}%`;
+            const scoreBar = document.getElementById('score-bar');
+            scoreBar.style.width = `${schoolEmpatiScore}%`;
+            if (schoolEmpatiScore >= 70) {
+                scoreBar.className = "h-full bg-gradient-to-r from-accent-cyan to-accent-emerald transition-all duration-500";
+                document.getElementById('score-text').className = "text-sm font-bold text-accent-emerald";
+            } else if (schoolEmpatiScore >= 40) {
+                scoreBar.className = "h-full bg-gradient-to-r from-amber-500 to-amber-600 transition-all duration-500";
+                document.getElementById('score-text').className = "text-sm font-bold text-amber-500";
+            } else {
+                scoreBar.className = "h-full bg-gradient-to-r from-accent-rose to-red-600 transition-all duration-500";
+                document.getElementById('score-text').className = "text-sm font-bold text-accent-rose";
+            }
+
+            // Show feedback Panel
+            const feedbackPanel = document.getElementById('feedback-panel');
+            const statusIcon = document.getElementById('feedback-status-icon');
+            const fTitle = document.getElementById('feedback-title');
+            const fText = document.getElementById('feedback-text');
+
+            fTitle.innerText = choice.feedbackTitle;
+            fText.innerText = choice.feedbackText;
+
+            if (choice.isSuccess) {
+                statusIcon.className = "w-8 h-8 rounded-full bg-accent-emerald/20 text-accent-emerald flex items-center justify-center shrink-0 mt-0.5";
+                statusIcon.innerHTML = `<i class="fa-solid fa-circle-check"></i>`;
+            } else {
+                statusIcon.className = "w-8 h-8 rounded-full bg-accent-rose/20 text-accent-rose flex items-center justify-center shrink-0 mt-0.5";
+                statusIcon.innerHTML = `<i class="fa-solid fa-circle-xmark"></i>`;
+            }
+
+            feedbackPanel.classList.remove('hidden');
+        }
+
+        function nextScenario() {
+            playSound('click');
+            currentScenarioIndex = (currentScenarioIndex + 1) % scenarios.length;
+            loadScenario();
+        }
+
+        function resetSimulation() {
+            playSound('reset');
+            currentScenarioIndex = 0;
+            schoolEmpatiScore = 100;
+            
+            document.getElementById('score-text').innerText = `Solidaritas Tinggi: 100%`;
+            const scoreBar = document.getElementById('score-bar');
+            scoreBar.style.width = "100%";
+            scoreBar.className = "h-full bg-gradient-to-r from-accent-cyan to-accent-emerald transition-all duration-500";
+            document.getElementById('score-text').className = "text-sm font-bold text-accent-emerald";
+
+            loadScenario();
+            showToast("Simulasi berhasil diatur ulang");
+        }
+
+        // LKPD EVALUATION SYSTEM
+        function submitLKPD(event) {
+            event.preventDefault();
+            
+            const q1 = document.querySelector('input[name="q1"]:checked')?.value;
+            const q2 = document.querySelector('input[name="q2"]:checked')?.value;
+            const q3 = document.querySelector('input[name="q3"]:checked')?.value;
+            const q4 = document.querySelector('input[name="q4"]:checked')?.value;
+
+            if (!q1 || !q2 || !q3 || !q4) {
+                playSound('error');
+                showToast("Mohon lengkapi semua jawaban!");
+                return;
+            }
+
+            // Answers checking (Corrects: q1: B, q2: A, q3: A, q4: B)
+            let correctCount = 0;
+            if (q1 === 'B') correctCount++;
+            if (q2 === 'A') correctCount++;
+            if (q3 === 'A') correctCount++;
+            if (q4 === 'B') correctCount++;
+
+            const finalScore = correctCount * 25;
+            
+            // Show result badge
+            const badge = document.getElementById('lkpd-result-badge');
+            document.getElementById('lkpd-score').innerText = finalScore;
+            badge.classList.remove('hidden');
+
+            const status = document.getElementById('lkpd-status');
+
+            if (finalScore === 100) {
+                playSound('success');
+                status.innerText = "Sempurna! Kamu memiliki pemahaman karakter empati & anti-bullying sangat tinggi.";
+                status.className = "text-[11px] text-accent-emerald font-semibold";
+            } else if (finalScore >= 50) {
+                playSound('success');
+                status.innerText = "Bagus! Kamu memahami esensi dasar pencegahan perundungan.";
+                status.className = "text-[11px] text-accent-cyan font-semibold";
+            } else {
+                playSound('error');
+                status.innerText = "Tingkatkan Pemahamanmu! Diskusikan kembali materi ini bersama Guru BK.";
+                status.className = "text-[11px] text-accent-rose font-semibold";
+            }
+
+            showToast(`Evaluasi terkirim! Skor: ${finalScore}/100`);
+        }
+
+        function resetLKPD() {
+            playSound('reset');
+            document.getElementById('lkpd-form').reset();
+            document.getElementById('lkpd-result-badge').classList.add('hidden');
+            const status = document.getElementById('lkpd-status');
+            status.innerText = "Isi semua jawaban untuk melihat kalkulasi nilai karaktermu.";
+            status.className = "text-[11px] text-slate-400";
+            showToast("Lembar Kerja dibersihkan");
+        }
+
+        // SPEAKING DEVELOPER MESSAGE
+        function playInteractiveSpeech() {
+            playSound('success');
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel(); // Stop any active speech
+                const text = "Halo murid-murid Fase E dan F. Saya I Nyoman Yoga Aruna, S.Pd, Guru BK kalian. Ingat, pintu ruang BK selalu terbuka lebar untuk mendengarkan, melindungi, dan mendukung kalian semua. Jangan pernah ragu atau takut untuk bersuara, karena kalian berhak mendapatkan lingkungan sekolah yang aman dan nyaman. Stop bullying sekarang juga!";
+                const utterance = new SpeechSynthesisUtterance(text);
+                utterance.lang = 'id-ID';
+                utterance.rate = 1.0;
+                window.speechSynthesis.speak(utterance);
+                showToast("Memutar pesan audio Guru BK...");
+            } else {
+                showToast("Sistem teks-ke-suara tidak didukung browser ini.");
+            }
+        }
+
+        // ADUAN BK FORM SYSTEM
+        function showAduanModal() {
+            playSound('click');
+            document.getElementById('aduan-modal').classList.remove('hidden');
+        }
+        function closeAduanModal() {
+            playSound('click');
+            document.getElementById('aduan-modal').classList.add('hidden');
+        }
+        function submitAduan(event) {
+            event.preventDefault();
+            playSound('success');
+            closeAduanModal();
+            showToast("Aduan terkirim rahasia ke sistem Guru BK!");
+            event.target.reset();
+        }
+
+        // GLOBAL RESET
+        function globalReset() {
+            playSound('reset');
+            
+            // Reset tab to Teori
+            switchTab('teori');
+
+            // Reset Simulasi
+            resetSimulation();
+
+            // Reset LKPD
+            resetLKPD();
+
+            showToast("Seluruh Sistem Lab Maya Berhasil Atur Ulang!");
+        }
+
+        // TOAST ENGINE
+        function showToast(message) {
+            const toast = document.getElementById('toast-msg');
+            const text = document.getElementById('toast-text');
+            text.innerText = message;
+            toast.classList.remove('hidden');
+            
+            // Clear previous timeout if exists
+            if (window.toastTimeout) clearTimeout(window.toastTimeout);
+            
+            window.toastTimeout = setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 3000);
+        }
+
+        // INIT LOAD
+        window.onload = function() {
+            // Load initial simulation scenario
+            loadScenario();
+        }
+    </script>
+</body>
+</html>
